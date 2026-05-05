@@ -1,0 +1,33 @@
+# Gradle files
+.gradle/
+build/
+
+# Kotlin
+.kotlin/
+
+# IDE files
+.idea/
+*.iml
+*.iws
+
+# Local configuration
+local.properties
+
+# Firebase (Sensitive/Project specific)
+# This file contains your specific Firebase project keys.
+# Others should provide their own.
+app/google-services.json
+
+# Large files / Memory dumps
+*.hprof
+java_pid*.hprof
+
+# Log files
+*.log
+
+# Keystores (Sensitive)
+*.jks
+*.keystore
+
+# Mac DS_Store
+.DS_Store

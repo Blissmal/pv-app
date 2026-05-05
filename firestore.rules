@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /payments/{paymentId} {
+      allow read:   if request.auth != null && request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow update, delete: if false;
+    }
+
+    match /tokens/{tokenId} {
+      allow read: if request.auth != null && request.auth.uid == resource.data.userId;
+
+      // Create: only if status string is "ACTIVE"
+      allow create: if request.auth != null
+        && request.auth.uid == request.resource.data.userId
+        && request.resource.data.status == 'ACTIVE';
+
+      // Update: only allow changing status to "REVOKED", no other field changes
+      allow update: if request.auth != null
+        && request.auth.uid == resource.data.userId
+        && request.resource.data.status == 'REVOKED'
+        && request.resource.data.userId   == resource.data.userId
+        && request.resource.data.deviceId == resource.data.deviceId
+        && request.resource.data.token    == resource.data.token;
+
+      allow delete: if false;
+    }
+  }
+}
